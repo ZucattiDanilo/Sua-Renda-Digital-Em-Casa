@@ -1,0 +1,2205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sua Renda em Casa - Treinamento de Renda Digital</title>
+<link rel="icon" type="image/png" href="casa.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ==================== NAVBAR ==================== */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(245, 163, 0, 0.2);
+  padding: 18px 0;
+}
+
+.navbar-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-logo {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+}
+
+.navbar-logo img {
+  height: 40px;
+  width: auto;
+  transition: 0.3s ease;
+}
+
+.navbar-logo:hover img {
+  filter: brightness(1.1);
+}
+
+.navbar-menu {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+
+.navbar-menu a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  transition: 0.3s ease;
+  position: relative;
+}
+
+.navbar-menu a:hover {
+  color: #f5a300;
+}
+
+.navbar-menu a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #f5a300;
+  transition: 0.3s ease;
+}
+
+.navbar-menu a:hover::after {
+  width: 100%;
+}
+
+/* ==================== CONTAINER ==================== */
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* ==================== HERO SECTION ==================== */
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmerText {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+@keyframes badgePop {
+  0% { transform: scale(0.8); opacity: 0; }
+  70% { transform: scale(1.08); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes subtleGlow {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+@keyframes pulsePlay {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.1); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+.hero {
+  min-height: 100vh;
+  position: relative;
+  background: 
+    linear-gradient(160deg, rgba(0, 0, 0, 0.92) 0%, rgba(18, 8, 0, 0.95) 50%, rgba(0, 0, 0, 0.92) 100%),
+    url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1600&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 180px 20px 100px;
+  overflow: hidden;
+  margin-top: 70px;
+}
+
+.hero .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 500px;
+  background: radial-gradient(ellipse at center, rgba(245, 163, 0, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #f5a300 30%, #f5a300 70%, transparent 100%);
+  animation: subtleGlow 3s ease-in-out infinite;
+}
+
+.logo {
+  display: inline-block;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  margin-bottom: 40px;
+  animation: badgePop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.logo img {
+  height: 70px;
+  width: auto;
+  display: block;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(245, 163, 0, 0.1);
+  border: 1px solid rgba(245, 163, 0, 0.3);
+  color: #f5a300;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+  animation: fadeDown 0.7s 0.15s ease both;
+}
+
+.hero-headline {
+  font-size: 56px;
+  line-height: 1.2;
+  font-weight: 900;
+  margin-bottom: 30px;
+  letter-spacing: -1px;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+  animation: fadeUp 0.85s 0.25s ease both;
+  color: #fff;
+  text-align: center;
+}
+
+.hero-subheadline {
+  font-size: 18px;
+  font-weight: 600;
+  color: #e0e0e0;
+  margin-bottom: 50px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  letter-spacing: 0.5px;
+  animation: fadeUp 0.85s 0.35s ease both;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.highlight {
+  background: linear-gradient(90deg, #f5a300 0%, #ffb84d 50%, #f5a300 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmerText 4s linear infinite;
+}
+
+.video-box {
+  max-width: 960px;
+  margin: 50px auto 40px;
+  position: relative;
+  border-radius: 30px;
+  padding: 12px;
+  background: linear-gradient(135deg, rgba(245, 163, 0, 0.3) 0%, rgba(0, 0, 0, 0.8) 50%, rgba(245, 163, 0, 0.1) 100%);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(245, 163, 0, 0.1);
+  animation: fadeUp 0.85s 0.45s ease both;
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.video-box:hover {
+  transform: scale(1.02);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.9), 0 0 60px rgba(245, 163, 0, 0.2);
+}
+
+.video-inner {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #000;
+  z-index: 1;
+}
+
+.video-box video {
+  width: 100%;
+  aspect-ratio: 16/9;
+  display: block;
+  transition: 0.5s ease;
+}
+
+.video-box:hover video {
+  filter: brightness(1.1);
+}
+
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at center, transparent 30%, rgba(0,0,0,0.4) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.video-box:hover video {
+  filter: brightness(1.1);
+}
+
+.video-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #f5a300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+  cursor: pointer;
+  animation: pulsePlay 2s infinite;
+  transition: opacity 0.3s ease;
+  border: none;
+  padding: 0;
+}
+
+.video-play-btn.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.video-play-btn::after {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 25px solid #000;
+  border-top: 15px solid transparent;
+  border-bottom: 15px solid transparent;
+  margin-left: 6px;
+}
+
+/* ==================== BUTTONS ==================== */
+
+.btn {
+  display: inline-block;
+  background: #f5a300;
+  color: #000;
+  text-decoration: none;
+  padding: 18px 42px;
+  border-radius: 16px;
+  font-size: 18px;
+  font-weight: 700;
+  transition: 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border: none;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-primary {
+  padding: 28px 68px;
+  font-size: 22px;
+  margin-top: 30px;
+  animation: pulse 2s infinite;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2), 0 0 15px rgba(245, 163, 0, 0.2);
+  letter-spacing: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+  transform: rotate(45deg);
+  animation: btnShine 3s infinite;
+}
+
+@keyframes btnShine {
+  0% { left: -100%; }
+  20% { left: 100%; }
+  100% { left: 100%; }
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25), 0 0 12px rgba(245, 163, 0, 0.15);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+/* ==================== BENEFITS SECTION ==================== */
+
+.benefits {
+  background: #fff;
+  color: #000;
+  padding: 100px 0;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 52px;
+  margin-bottom: 60px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  position: relative;
+  padding-bottom: 20px;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: #f5a300;
+  border-radius: 2px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+.card-icon {
+  font-size: 56px;
+  margin-bottom: 20px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 18px;
+  border: 2px solid #f5a300;
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  font-size: 34px;
+  margin: 20px 0;
+  font-weight: 800;
+}
+
+.orange {
+  color: #ff3b30;
+}
+
+.card p {
+  font-size: 18px;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* ==================== MODULES SECTION ==================== */
+
+.modules {
+  background: #050505;
+  padding: 100px 0;
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 35px;
+}
+
+.module {
+  background: #111;
+  border-radius: 22px;
+  overflow: hidden;
+  transition: 0.3s;
+  position: relative;
+  border: 1px solid rgba(245, 163, 0, 0.1);
+}
+
+.module:hover {
+  transform: translateY(-8px);
+  border-color: rgba(245, 163, 0, 0.3);
+}
+
+.module img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.module-content {
+  padding: 25px;
+}
+
+.module h4 {
+  color: #f5a300;
+  font-size: 28px;
+  margin-bottom: 15px;
+  font-weight: 800;
+}
+
+.module p {
+  color: #ccc;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.module-number {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f5a300, #ffcc00);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: #000;
+  font-size: 18px;
+  z-index: 2;
+}
+
+/* ==================== BENEFITS DETAILED ==================== */
+
+.benefits-detailed {
+  background: #f8f8f8;
+  padding: 80px 20px;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-top: 50px;
+}
+
+.benefit-item {
+  background: #fff;
+  border-radius: 16px;
+  padding: 35px 25px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+  transition: 0.3s ease;
+  border-top: 4px solid #f5a300;
+}
+
+.benefit-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+.benefit-icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.benefit-item h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 15px;
+  letter-spacing: -0.5px;
+}
+
+.benefit-item p {
+  font-size: 15px;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* ==================== STATS SECTION (NÚMEROS QUE FALAM) ==================== */
+
+.stats {
+  background: #000;
+  padding: 140px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.stats::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(245, 163, 0, 0.5), transparent);
+}
+
+.stats-container {
+  position: relative;
+  z-index: 2;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-top: 60px;
+}
+
+.stat-card-large {
+  grid-column: span 3;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .stat-card-large {
+    grid-column: span 1;
+  }
+}
+
+.stat-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+  border: 1px solid rgba(245, 163, 0, 0.15);
+  border-radius: 30px;
+  padding: 50px 30px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top right, rgba(245, 163, 0, 0.1), transparent 60%);
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.stat-card:hover {
+  transform: translateY(-15px);
+  border-color: rgba(245, 163, 0, 0.6);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(245, 163, 0, 0.1);
+}
+
+.stat-card:hover::before {
+  opacity: 1;
+}
+
+.stat-icon-wrapper {
+  width: 80px;
+  height: 80px;
+  background: rgba(245, 163, 0, 0.1);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 25px;
+  transition: 0.4s;
+}
+
+.stat-card:hover .stat-icon-wrapper {
+  background: #f5a300;
+  transform: rotate(10deg);
+}
+
+.stat-card:hover .stat-icon-wrapper img {
+  filter: brightness(0);
+}
+
+.stat-icon-wrapper img {
+  height: 40px;
+  width: auto;
+  transition: 0.4s;
+}
+
+.stat-value {
+  font-size: 64px;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 10px;
+  letter-spacing: -2px;
+  display: block;
+}
+
+.stat-card:hover .stat-value {
+  color: #f5a300;
+}
+
+.stat-desc {
+  font-size: 18px;
+  color: #888;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ==================== TESTIMONIALS ==================== */
+
+.testimonials {
+  background: #fff;
+  color: #000;
+  padding: 100px 0;
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-top: 60px;
+}
+
+.testimonial-card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 40px 30px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eee;
+  transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+  border-color: #f5a300;
+}
+
+.testimonial-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #f5a300, #ffcc00, #f5a300);
+}
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12);
+}
+
+.testimonial-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f5a300, #ffcc00);
+  margin: 0 auto 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 900;
+  color: #000;
+}
+
+.testimonial-stars {
+  font-size: 24px;
+  color: #f5a300;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.testimonial-text {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.8;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.testimonial-author {
+  font-weight: 900;
+  color: #000;
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.testimonial-role {
+  font-size: 14px;
+  color: #999;
+  margin-bottom: 8px;
+}
+
+.testimonial-verified {
+  font-size: 13px;
+  color: #00a86b;
+  font-weight: 700;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.testimonial-location {
+  font-size: 13px;
+  color: #f5a300;
+  font-weight: 700;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+/* ==================== OFFER SECTION ==================== */
+
+.offer {
+  background: #fff;
+  padding: 100px 0;
+}
+
+.offer-box {
+  background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.8)),
+              url('https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1600');
+  background-size: cover;
+  background-position: center;
+  padding: 70px;
+  border-radius: 35px;
+  text-align: center;
+}
+
+.urgency-badge {
+  display: inline-block;
+  background: #e74c3c;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  animation: pulse 2s infinite;
+}
+
+.offer-logo {
+  height: 50px;
+  width: auto;
+  margin-bottom: 20px;
+}
+
+.price-box {
+  background: linear-gradient(180deg, rgba(245, 163, 0, 0.15) 0%, rgba(0, 0, 0, 0.4) 100%);
+  padding: 50px 40px;
+  border-radius: 24px;
+  border: 1px solid rgba(245, 163, 0, 0.4);
+  margin: 40px 0;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.price-box::before {
+  content: 'OFERTA POR TEMPO LIMITADO';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #f5a300;
+  color: #000;
+  padding: 4px 16px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.old-price {
+  text-decoration: line-through;
+  opacity: 0.6;
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.price-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px 0 30px;
+}
+
+.price-main {
+  font-size: 82px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1;
+  margin: 10px 0;
+  text-shadow: 0 0 30px rgba(245, 163, 0, 0.3);
+}
+
+.price-main span {
+  font-size: 24px;
+  vertical-align: top;
+  margin-right: 4px;
+}
+
+.price-label {
+  font-size: 14px;
+  color: #f5a300;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.installment-box {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px dashed rgba(245, 163, 0, 0.3);
+}
+
+.installment-text {
+  font-size: 15px;
+  color: #ccc;
+  margin-bottom: 5px;
+}
+
+.installment-price {
+  font-size: 42px;
+  font-weight: 900;
+  color: #f5a300;
+}
+
+.installment-note {
+  font-size: 13px;
+  color: #888;
+  margin-top: 5px;
+}
+
+.trust-seals {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.seal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 28px;
+}
+
+.seal-label {
+  font-size: 12px;
+  color: #fff;
+  opacity: 0.8;
+  font-weight: 600;
+}
+
+.guarantee-info {
+  background: #111;
+  padding: 25px;
+  border-radius: 12px;
+  margin: 25px 0;
+  border: 1px solid rgba(245, 163, 0, 0.2);
+}
+
+.guarantee-title {
+  font-size: 13px;
+  color: #999;
+  text-align: center;
+  margin-bottom: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.guarantee-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.guarantee-item {
+  text-align: center;
+}
+
+.guarantee-item img {
+  height: 50px;
+  width: auto;
+  margin: 0 auto 8px;
+  display: block;
+}
+
+.guarantee-item p {
+  font-size: 12px;
+  color: #ccc;
+  font-weight: 600;
+}
+
+.offer-cta {
+  width: 100%;
+  margin: 30px 0;
+  font-size: 24px;
+  padding: 22px;
+}
+
+.offer-disclaimer {
+  font-size: 12px;
+  color: #666;
+  text-align: center;
+  margin-top: 20px;
+  line-height: 1.6;
+}
+
+/* ==================== GUARANTEE SECTION ==================== */
+
+.guarantee {
+  background: #111;
+  padding: 100px 0;
+  text-align: center;
+}
+
+.guarantee-box {
+  max-width: 850px;
+  margin: auto;
+  background: #000;
+  padding: 70px 50px;
+  border-radius: 35px;
+  border: 2px solid rgba(255, 184, 0, 0.25);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), 0 0 30px rgba(255, 184, 0, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.shield-image img {
+  width: 260px;
+  display: block;
+  margin: 0 auto 30px;
+  filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.5));
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+.guarantee-box h2 {
+  font-size: 58px;
+  margin-bottom: 25px;
+  color: #fff;
+  font-weight: 900;
+}
+
+.guarantee-content {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 28px;
+  border-radius: 24px;
+  margin-top: 30px;
+}
+
+.guarantee-content p {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.9;
+  color: #ddd;
+}
+
+.guarantee-strong {
+  font-size: 24px;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.guarantee-note {
+  font-size: 18px;
+  color: #ffcc00;
+  font-weight: 700;
+  margin: 24px 0 14px;
+}
+
+/* ==================== FADE IN ANIMATION ==================== */
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==================== FAQ SECTION ==================== */
+
+.faq {
+  background: #fff;
+  color: #000;
+  padding: 100px 0;
+}
+
+.faq-container {
+  max-width: 800px;
+  margin: 0 auto;
+  margin-top: 60px;
+}
+
+.faq-item {
+  margin-bottom: 20px;
+  border-bottom: 1px solid #eee;
+  transition: 0.3s;
+}
+
+.faq-item:hover {
+  background: rgba(245, 163, 0, 0.02);
+  border-radius: 8px;
+  padding: 0 10px;
+}
+
+.faq-question {
+  font-size: 18px;
+  font-weight: 700;
+  padding: 20px 0;
+  cursor: pointer;
+  color: #000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.3s;
+}
+
+.faq-question:hover {
+  color: #f5a300;
+}
+
+.faq-toggle {
+  font-size: 24px;
+  color: #f5a300;
+  transition: 0.3s;
+  font-weight: 700;
+}
+
+.faq-item.active .faq-toggle {
+  transform: rotate(180deg);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  color: #666;
+  line-height: 1.8;
+  transition: max-height 0.3s ease;
+}
+
+.faq-item.active .faq-answer {
+  max-height: 500px;
+  padding-bottom: 20px;
+}
+
+/* ==================== TEACHERS SECTION ==================== */
+
+.teachers {
+  background: #fff;
+  padding: 100px 0;
+  color: #000;
+}
+
+.teacher-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 35px;
+  margin-top: 60px;
+}
+
+.teacher-card {
+  background: #fff;
+  border-radius: 28px;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+  transition: 0.3s;
+  border: 2px solid rgba(245, 163, 0, 0.15);
+  position: relative;
+}
+
+.teacher-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+}
+
+.teacher-card img {
+  width: 100%;
+  height: 420px;
+  object-fit: contain;
+  background: #f5f5f5;
+  padding-top: 20px;
+}
+
+.teacher-card h3 {
+  font-size: 34px;
+  margin-top: 25px;
+  font-weight: 800;
+}
+
+.teacher-role {
+  display: inline-block;
+  margin: 12px 0;
+  background: #f5a300;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 15px;
+  color: #000;
+}
+
+.teacher-card p {
+  padding: 0 30px 35px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #444;
+}
+
+.teacher-badge {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  background: #f5a300;
+  color: #000;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* ==================== FEITO PARA VOCÊ ==================== */
+
+.for-you {
+  background: #fff;
+  padding: 100px 0;
+  color: #000;
+}
+
+.for-you-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.for-you-item {
+  padding: 30px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.for-you-item img {
+  height: 80px;
+  width: auto;
+  margin-bottom: 15px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.for-you-item h4 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #000;
+}
+
+.for-you-item p {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* ==================== FOOTER ==================== */
+
+.footer {
+  background: #050505;
+  color: #888;
+  padding: 80px 20px 120px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.8;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background: #25d366;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+  z-index: 1000;
+  transition: 0.3s;
+  text-decoration: none;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1) rotate(10deg);
+  box-shadow: 0 15px 30px rgba(37, 211, 102, 0.4);
+}
+
+/* ==================== FIXED BUTTON ==================== */
+
+.fixed-btn {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 94%;
+  max-width: 500px;
+  text-align: center;
+  z-index: 999;
+  padding: 18px;
+  font-size: 20px;
+  border-radius: 18px;
+  box-shadow: 0 10px 35px rgba(245, 163, 0, 0.55);
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+@media (max-width: 768px) {
+
+  .container {
+    width: 95%;
+  }
+
+  .hero {
+    padding: 90px 0 70px;
+    margin-top: 60px;
+  }
+
+  .hero-headline {
+    font-size: 36px;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+  }
+
+  .hero-subheadline {
+    font-size: 16px;
+  }
+
+  .section-title {
+    font-size: 36px;
+  }
+
+  .video-box {
+    margin: 24px auto 18px;
+  }
+
+  .btn {
+    width: 100%;
+    font-size: 18px;
+    padding: 16px 22px;
+  }
+
+  .stats-grid {
+    gap: 30px;
+  }
+
+  .stat-item {
+    padding: 30px 20px;
+  }
+
+  .stat-number {
+    font-size: 42px;
+  }
+
+  .stat-label {
+    font-size: 16px;
+  }
+
+  .shield-image img {
+    width: 220px;
+  }
+
+  .guarantee-box {
+    padding: 45px 20px;
+  }
+
+  .guarantee-content {
+    padding: 22px;
+  }
+
+  .guarantee-box p,
+  .guarantee-content p {
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  .fixed-btn {
+    width: 95%;
+    font-size: 18px;
+  }
+
+  .navbar-menu {
+    gap: 20px;
+  }
+
+  .navbar-menu a {
+    font-size: 13px;
+  }
+
+  .guarantee-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav class="navbar">
+  <div class="navbar-container">
+    <a href="#" class="navbar-logo">
+      <img src="https://suarendadigitalemcasa.com.br/wp-content/uploads/2023/11/logo.svg" alt="Sua Renda em Casa">
+    </a>
+    <ul class="navbar-menu">
+      <li><a href="#benefits">Benefícios</a></li>
+      <li><a href="#modules">Módulos</a></li>
+      <li><a href="#benefits-detailed">O que você ganha</a></li>
+      <li><a href="#stats">Números</a></li>
+      <li><a href="#testimonials">Depoimentos</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ==================== HERO SECTION ==================== -->
+<section class="hero">
+  <div class="container">
+
+    <div class="logo">
+      <img src="https://suarendadigitalemcasa.com.br/wp-content/uploads/2023/11/logo.svg" alt="Sua Renda em Casa">
+    </div>
+
+    <div class="hero-badge">
+      Treinamento Completo + Comunidade Exclusiva
+    </div>
+
+    <h1 class="hero-headline">
+      CONSTRUA SUA <span class="highlight">RENDA DIGITAL</span> E VEJA RESULTADOS EM 30 DIAS
+    </h1>
+
+    <p class="hero-subheadline">
+      Aprenda do zero como gerar renda extra (ou principal) trabalhando pela internet. Método comprovado com mais de 500 alunos gerando renda.
+    </p>
+
+    <div class="video-box">
+      <div class="video-inner">
+        <div class="video-overlay"></div>
+        <div class="video-play-btn"></div>
+        <video controls playsinline preload="metadata" poster="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1600&auto=format&fit=crop">
+          <source src="video.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+
+    <a href="https://pay.kiwify.com.br/sUqnazH?afid=6C4Dcikj" class="btn btn-primary">
+      COMEÇAR AGORA
+    </a>
+
+  </div>
+</section>
+
+<!-- ==================== BENEFITS SECTION ==================== -->
+<section class="benefits" id="benefits">
+  <div class="container">
+
+    <h2 class="section-title">
+      Com o treinamento você conseguirá
+    </h2>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/1995/1995521.png" alt="Liberdade Financeira" style="height:40px;width:auto;">
+        </div>
+        <img loading="lazy" src="https://suarendadigitalemcasa.com.br/wp-content/uploads/2024/02/financeira.webp" alt="Liberdade Financeira">
+        <h3><span class="orange">LIBERDADE</span><br>FINANCEIRA</h3>
+        <p>Nunca mais seja escravo das finanças. Tenha controle total sobre seu dinheiro e crie múltiplas fontes de renda.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/2913/2913256.png" alt="Liberdade Geográfica" style="height:40px;width:auto;">
+        </div>
+        <img loading="lazy" src="https://suarendadigitalemcasa.com.br/wp-content/uploads/2024/02/geografica.webp" alt="Liberdade Geográfica">
+        <h3><span class="orange">LIBERDADE</span><br>GEOGRÁFICA</h3>
+        <p>Trabalhe de qualquer lugar do mundo. Praia, montanha, café, sua casa... você escolhe onde e quando trabalhar.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/2838/2838912.png" alt="Liberdade de Tempo" style="height:40px;width:auto;">
+        </div>
+        <img loading="lazy" src="https://suarendadigitalemcasa.com.br/wp-content/uploads/2024/02/tempo.webp" alt="Liberdade de Tempo">
+        <h3><span class="orange">LIBERDADE</span><br>DE TEMPO</h3>
+        <p>Seu negócio, suas regras. Trabalhe quando quiser, quanto quiser, sem chefes ou horários fixos.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MODULES SECTION ==================== -->
+<section class="modules" id="modules">
+  <div class="container">
+
+    <h2 class="section-title" style="color: #fff;">
+      AQUI ESTÁ TUDO O QUE VOCÊ VAI RECEBER
+    </h2>
+
+    <div class="module-grid">
+
+      <div class="module">
+        <span class="module-number">01</span>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200" alt="Módulo 1">
+        <div class="module-content">
+          <h4>SAINDO DO ZERO</h4>
+          <p>Tudo o que você precisa fazer para sair do absoluto zero e começar sua jornada de renda digital.</p>
+        </div>
+      </div>
+
+      <div class="module">
+        <span class="module-number">02</span>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1200" alt="Módulo 2">
+        <div class="module-content">
+          <h4>ENTENDENDO O MERCADO</h4>
+          <p>Como funciona o mercado digital e como você vai poder viver dele com segurança.</p>
+        </div>
+      </div>
+
+      <div class="module">
+        <span class="module-number">03</span>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=1200" alt="Módulo 3">
+        <div class="module-content">
+          <h4>NOVA PROFISSÃO PELO CELULAR</h4>
+          <p>Aprenda passo a passo uma nova profissão e poder fazer tudo pelo celular, de qualquer lugar.</p>
+        </div>
+      </div>
+
+      <div class="module">
+        <span class="module-number">04</span>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1200" alt="Módulo 4">
+        <div class="module-content">
+          <h4>MEU PRIMEIRO CLIENTE EM 24H</h4>
+          <p>Aprenda como ter seu primeiro cliente e colocar dinheiro no bolso em apenas 24 horas.</p>
+        </div>
+      </div>
+
+      <div class="module">
+        <span class="module-number">05</span>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=1200" alt="Módulo 5">
+        <div class="module-content">
+          <h4>SERVIÇOS DIGITAIS PASSO A PASSO</h4>
+          <p>Como realizar os serviços na internet que te pagarão muito bem e gerar renda consistente.</p>
+        </div>
+      </div>
+
+      <div class="module">
+        <span class="module-number">06</span>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200" alt="Módulo 6">
+        <div class="module-content">
+          <h4>VENDENDO TODOS OS DIAS</h4>
+          <p>Esteja pronto para vender todos os dias e conquistar a liberdade financeira que você merece.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== BENEFITS DETAILED ==================== -->
+<section class="benefits-detailed" id="benefits-detailed">
+  <div class="container">
+
+    <h2 class="section-title" style="color: #000;">
+      TUDO O QUE VOCÊ VAI GANHAR NESTE TREINAMENTO
+    </h2>
+
+    <div class="benefits-grid">
+
+      <div class="benefit-item">
+        <div class="benefit-icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/7426/7426463.png" alt="Curso Completo" style="height:40px;width:auto;">
+        </div>
+        <h3>Acesso ao Curso Completo</h3>
+        <p>Todos os vídeos, materiais de apoio e recursos exclusivos para aprender do zero até estratégias avançadas.</p>
+      </div>
+
+      <div class="benefit-item">
+        <div class="benefit-icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/747/747376.png" alt="Comunidade" style="height:40px;width:auto;">
+        </div>
+        <h3>Comunidade Exclusiva</h3>
+        <p>Faça parte de um grupo de mais de 500 alunos ativos, onde você pode tirar dúvidas e compartilhar resultados.</p>
+      </div>
+
+      <div class="benefit-item">
+        <div class="benefit-icon">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTH5XjlpDRgtAUiwE_FHgU3UkCceoTcPjmFMA&s" alt="Suporte" style="height:40px;width:auto;border-radius:8px;">
+        </div>
+        <h3>Suporte Personalizado</h3>
+        <p>Acesso direto ao time de especialistas para orientação, feedback sobre seus projetos e ajuda.</p>
+      </div>
+
+      <div class="benefit-item">
+        <div class="benefit-icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828925.png" alt="Atualizações" style="height:40px;width:auto;">
+        </div>
+        <h3>Atualizações Constantes</h3>
+        <p>O mercado digital muda rápido. Você recebe atualizações mensais com novas estratégias e oportunidades.</p>
+      </div>
+
+      <div class="benefit-item">
+        <div class="benefit-icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/1995/1995505.png" alt="Templates" style="height:40px;width:auto;">
+        </div>
+        <h3>Bônus: Templates e Ferramentas</h3>
+        <p>Receba templates prontos, planilhas de controle, scripts e ferramentas que aceleram seu processo.</p>
+      </div>
+
+      <div class="benefit-item">
+        <div class="benefit-icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/1623/1623317.png" alt="Certificado" style="height:40px;width:auto;">
+        </div>
+        <h3>Certificado de Conclusão</h3>
+        <p>Ao finalizar o treinamento, receba um certificado profissional que você pode usar em seu portfólio.</p>
+      </div>
+
+      <div class="benefit-item">
+        <div class="benefit-icon">
+          <img src="https://png.pngtree.com/png-vector/20191120/ourmid/pngtree-unlock-study-school-abstract-flat-color-icon-template-png-image_2006599.jpg" alt="Acesso Ilimitado" style="height:40px;width:auto;border-radius:8px;">
+        </div>
+        <h3>Acesso Ilimitado</h3>
+        <p>Você não perde o acesso. Estude no seu ritmo, quantas vezes quiser, para sempre. Sem limite de tempo.</p>
+      </div>
+
+      <div class="benefit-item">
+        <div class="benefit-icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/1995/1995521.png" alt="Garantia" style="height:40px;width:auto;">
+        </div>
+        <h3>Garantia de 7 + 30 Dias</h3>
+        <p>7 dias de garantia incondicional (100% refund). Além disso, se não fizer renda em 30 dias, receba R$100 no PIX.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STATS SECTION (NÚMEROS QUE FALAM) ==================== -->
+<section class="stats" id="stats">
+  <div class="container stats-container">
+
+    <h2 class="section-title">
+      NÚMEROS QUE FALAM
+    </h2>
+
+    <div class="stats-grid">
+
+      <div class="stat-card fade-in">
+        <div class="stat-icon-wrapper">
+          <img src="https://cdn-icons-png.flaticon.com/512/747/747376.png" alt="Alunos">
+        </div>
+        <span class="stat-value">500+</span>
+        <span class="stat-desc">Alunos Ativos</span>
+      </div>
+
+      <div class="stat-card fade-in">
+        <div class="stat-icon-wrapper">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Avaliação">
+        </div>
+        <span class="stat-value">4.9</span>
+        <span class="stat-desc">Avaliação Média</span>
+      </div>
+
+      <div class="stat-card fade-in">
+        <div class="stat-icon-wrapper">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828926.png" alt="Garantia">
+        </div>
+        <span class="stat-value">100%</span>
+        <span class="stat-desc">Risco Zero</span>
+      </div>
+
+      <div class="stat-card stat-card-large fade-in">
+        <div class="stat-icon-wrapper">
+          <img src="https://cdn-icons-png.flaticon.com/512/1995/1995521.png" alt="Renda">
+        </div>
+        <span class="stat-value">R$2M+</span>
+        <span class="stat-desc">Gerado pelos Alunos</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TESTIMONIALS SECTION ==================== -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+
+    <h2 class="section-title">
+      O QUE NOSSOS ALUNOS DIZEM
+    </h2>
+
+    <div class="testimonial-grid">
+
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-avatar">AS</div>
+        <div class="testimonial-stars">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+        </div>
+        <p class="testimonial-text">
+          "Mudou completamente minha vida! Em 2 meses já estava faturando R$3.000 por mês. Recomendo muito!"
+        </p>
+        <div class="testimonial-author">Ana Silva</div>
+        <div class="testimonial-role">Empreendedora Digital</div>
+        <div class="testimonial-verified">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828926.png" alt="Verificado" style="height:14px;width:auto;">
+          Verificado
+        </div>
+        <div class="testimonial-location">
+          <img src="https://cdn-icons-png.flaticon.com/512/684/684908.png" alt="Localização" style="height:12px;width:auto;">
+          São Paulo, SP
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-avatar">CM</div>
+        <div class="testimonial-stars">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+        </div>
+        <p class="testimonial-text">
+          "Perfeito para quem trabalha full-time. Consegui criar renda extra sem prejudicar meu emprego."
+        </p>
+        <div class="testimonial-author">Carlos Mendes</div>
+        <div class="testimonial-role">Programador</div>
+        <div class="testimonial-verified">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828926.png" alt="Verificado" style="height:14px;width:auto;">
+          Verificado
+        </div>
+        <div class="testimonial-location">
+          <img src="https://cdn-icons-png.flaticon.com/512/684/684908.png" alt="Localização" style="height:12px;width:auto;">
+          Goiás, GO
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-avatar">MC</div>
+        <div class="testimonial-stars">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+        </div>
+        <p class="testimonial-text">
+          "Melhor investimento que já fiz! O suporte é incrível e o conteúdo é super prático e direto."
+        </p>
+        <div class="testimonial-author">Marina Costa</div>
+        <div class="testimonial-role">Mãe de 2 filhos</div>
+        <div class="testimonial-verified">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828926.png" alt="Verificado" style="height:14px;width:auto;">
+          Verificado
+        </div>
+        <div class="testimonial-location">
+          <img src="https://cdn-icons-png.flaticon.com/512/684/684908.png" alt="Localização" style="height:12px;width:auto;">
+          Rio de Janeiro, RJ
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-avatar">MS</div>
+        <div class="testimonial-stars">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+        </div>
+        <p class="testimonial-text">
+          "Incrível! Em apenas 2 semanas já consegui minha primeira venda online. O método é simples e funciona."
+        </p>
+        <div class="testimonial-author">Maria Silva</div>
+        <div class="testimonial-role">Vendedora Online</div>
+        <div class="testimonial-verified">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828926.png" alt="Verificado" style="height:14px;width:auto;">
+          Verificado
+        </div>
+        <div class="testimonial-location">
+          <img src="https://cdn-icons-png.flaticon.com/512/684/684908.png" alt="Localização" style="height:12px;width:auto;">
+          Belo Horizonte, MG
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-avatar">JS</div>
+        <div class="testimonial-stars">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+        </div>
+        <p class="testimonial-text">
+          "Comecei do zero e agora tenho renda extra todo mês. Valeu cada centavo investido!"
+        </p>
+        <div class="testimonial-author">João Santos</div>
+        <div class="testimonial-role">Consultor</div>
+        <div class="testimonial-verified">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828926.png" alt="Verificado" style="height:14px;width:auto;">
+          Verificado
+        </div>
+        <div class="testimonial-location">
+          <img src="https://cdn-icons-png.flaticon.com/512/684/684908.png" alt="Localização" style="height:12px;width:auto;">
+          Salvador, BA
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-avatar">AC</div>
+        <div class="testimonial-stars">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Estrela" style="height:18px;width:auto;">
+        </div>
+        <p class="testimonial-text">
+          "O suporte é fantástico. Sempre que tenho dúvidas, recebo ajuda imediata. Recomendo!"
+        </p>
+        <div class="testimonial-author">Ana Costa</div>
+        <div class="testimonial-role">Gestora de Redes Sociais</div>
+        <div class="testimonial-verified">
+          <img src="https://cdn-icons-png.flaticon.com/512/1828/1828926.png" alt="Verificado" style="height:14px;width:auto;">
+          Verificado
+        </div>
+        <div class="testimonial-location">
+          <img src="https://cdn-icons-png.flaticon.com/512/684/684908.png" alt="Localização" style="height:12px;width:auto;">
+          Brasília, DF
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== OFFER SECTION ==================== -->
+<section class="offer">
+  <div class="container">
+
+    <div class="offer-box">
+
+      <div class="urgency-badge">
+        ÚLTIMAS VAGAS COM ESTE PREÇO - ACABA EM BREVE
+      </div>
+
+      <img src="https://suarendadigitalemcasa.com.br/wp-content/uploads/2023/11/logo.svg" alt="Sua Renda em Casa" class="offer-logo">
+
+      <div class="price-box">
+        <div class="old-price">Valor Original: R$3.997</div>
+        <div class="price-display">
+          <p class="price-label">Agora por apenas:</p>
+          <h2 class="price-main"><span>R$</span>97</h2>
+        </div>
+        <div class="installment-box">
+          <p class="installment-text">Ou em até 12x de:</p>
+          <p class="installment-price">R$9,74</p>
+          <p class="installment-note">Menos que um café por mês!</p>
+        </div>
+      </div>
+
+      <a href="https://pay.kiwify.com.br/sUqnazH?afid=6C4Dcikj" class="btn offer-cta">
+        QUERO COMEÇAR AGORA
+      </a>
+
+      <div class="guarantee-info">
+        <p class="guarantee-title">Garantia de Segurança:</p>
+        <div class="guarantee-grid">
+          <div class="guarantee-item">
+            <img src="https://cdn-icons-png.flaticon.com/512/1995/1995467.png" alt="Compra Segura">
+            <p>Compra 100% Segura</p>
+          </div>
+          <div class="guarantee-item">
+            <img src="https://png.pngtree.com/png-vector/20191120/ourmid/pngtree-unlock-study-school-abstract-flat-color-icon-template-png-image_2006599.jpg" alt="Acesso Imediato" style="border-radius: 8px;">
+            <p>Acesso Imediato</p>
+          </div>
+          <div class="guarantee-item">
+            <img src="https://cdn-icons-png.flaticon.com/512/4436/4436481.png" alt="Reembolso">
+            <p>Garantia 7 + 30 Dias</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="offer-disclaimer">
+        Você recebe acesso imediato a todo o conteúdo do treinamento. Se não estiver satisfeito em 7 dias, devolvemos 100% do seu investimento. Sem perguntas.
+      </p>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== GUARANTEE SECTION ==================== -->
+<section class="guarantee">
+  <div class="container">
+
+    <div class="guarantee-box">
+
+      <div class="shield-image">
+        <img src="escudo.png" alt="Garantia de Risco Zero">
+      </div>
+
+      <h2>RISCO ZERO</h2>
+
+      <div class="guarantee-content">
+
+        <p class="guarantee-strong">
+          Garantia de 7 Dias: Se não estiver satisfeito com o treinamento em 7 dias, devolvemos 100% do seu investimento. Sem perguntas.
+        </p>
+
+        <p class="guarantee-note">
+          ALÉM DISSO:
+        </p>
+
+        <p class="guarantee-strong">
+          Garantia de 30 Dias: Se não fizer renda em 30 dias, devolvemos 100% + R$100 no PIX. Garantia de Resultado.
+        </p>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TEACHERS SECTION ==================== -->
+<section class="teachers" id="teachers">
+  <div class="container">
+
+    <h2 class="section-title">
+      CONHEÇA SEUS PROFESSORES
+    </h2>
+
+    <div class="teacher-grid">
+
+      <div class="teacher-card fade-in">
+        <img src="https://suarendadigitalemcasa.com.br/wp-content/uploads/2024/02/Thiago-Hora.webp" alt="Thiago Hora">
+        <h3>THIAGO HORA</h3>
+        <span class="teacher-role">Empresário</span>
+        <p>Criador do Sua Renda em Casa, fatura múltiplos 6 dígitos ao mês com a venda de produtos físicos, digitais e serviços.</p>
+        <div class="teacher-badge">Fundador</div>
+      </div>
+
+      <div class="teacher-card fade-in">
+        <img src="https://suarendadigitalemcasa.com.br/wp-content/uploads/2024/02/Nathalia-narrima.webp" alt="Nathalia Narrima">
+        <h3>NATHALIA NARRIMA</h3>
+        <span class="teacher-role">Empreendedora</span>
+        <p>Empresária e social media, especialista em vendas de serviços visuais e estratégias de posicionamento digital.</p>
+        <div class="teacher-badge">Especialista</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FAQ SECTION ==================== -->
+<section class="faq" id="faq">
+  <div class="container">
+
+    <h2 class="section-title">
+      DÚVIDAS FREQUENTES
+    </h2>
+
+    <div class="faq-container">
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Por onde receberei o curso?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Após realizar sua inscrição, seu acesso será enviado diretamente para o e-mail cadastrado. Você recebe um link com login e senha para acessar toda a plataforma.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Quais são as formas de pagamento?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Oferecemos pagamento via cartão de crédito (parcelado em até 12 vezes), boleto bancário e Pix (instantâneo). Escolha a opção mais prática para você.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>E se eu me arrepender?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Você tem garantia incondicional de 7 dias e pode pedir reembolso total caso não esteja satisfeito. Além disso, se não fizer renda em 30 dias, devolvemos 100% + R$100 no PIX.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Em quanto tempo terei resultados?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Muitos alunos começam a ver resultados entre 2 e 4 semanas, dependendo da dedicação e da aplicação do conteúdo. Alguns conseguem resultados em 2 semanas!
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Preciso ter experiência anterior?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Não! O treinamento é pensado desde o zero. Você vai aprender passo a passo, começando desde o básico até estratégias avançadas. Ninguém sai com dúvidas.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Posso assistir os vídeos no celular?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          Sim! Todo o conteúdo é otimizado para mobile. Você pode estudar em qualquer lugar e hora que quiser. Plataforma 100% responsiva e funciona perfeitamente no celular.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FEITO PARA VOCÊ ==================== -->
+<section class="for-you">
+  <div class="container">
+
+    <h2 class="section-title" style="color: #000;">
+      O Treinamento Sua Renda em Casa foi feito para você!
+    </h2>
+
+    <div style="background: #f5f5f5; padding: 50px; border-radius: 16px; text-align: center;">
+      <h3 style="font-size: 28px; font-weight: 700; margin-bottom: 30px; color: #000;">
+        Não importa a sua:
+      </h3>
+
+      <div class="for-you-grid">
+        <div class="for-you-item">
+          <img src="https://cdn-icons-png.flaticon.com/512/4753/4753175.png" alt="Idade" style="height:60px;width:auto;">
+          <h4>Idade</h4>
+          <p>Desde 18 anos até aposentados. Nunca é tarde para começar.</p>
+        </div>
+        <div class="for-you-item">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6qF__G5A_vAI6dkObWC8YYAt32Oq8xOfyUA&s" alt="Escolaridade" style="height:60px;width:auto;border-radius:8px;">
+          <h4>Escolaridade</h4>
+          <p>Ensino fundamental, médio ou superior. Todos podem aprender.</p>
+        </div>
+        <div class="for-you-item">
+          <img src="https://cdn-icons-png.flaticon.com/512/1995/1995521.png" alt="Experiência" style="height:60px;width:auto;">
+          <h4>Experiência</h4>
+          <p>Iniciante ou experiente. O treinamento se adapta ao seu nível.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <p>
+    Sua Renda em Casa © 2024. Todos os direitos reservados.<br>
+    Este é um produto digital. Acesso imediato após a compra.<br>
+    Garantia de 7 dias incondicional + 30 dias de garantia de resultado.
+  </p>
+</footer>
+
+<a href="https://wa.me/SEU_NUMERO" class="whatsapp-float" target="_blank">
+  <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp" style="width: 35px; height: 35px; filter: brightness(0) invert(1);">
+</a>
+
+<!-- ==================== SCRIPTS ==================== -->
+<script>
+
+// Fade in animation on scroll
+const observerOptions = {
+  threshold: 0.1,
+  rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver(function(entries) {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// FAQ Toggle
+document.querySelectorAll('.faq-question').forEach(question => {
+  question.addEventListener('click', function() {
+    const item = this.parentElement;
+    item.classList.toggle('active');
+  });
+});
+
+// Video play button
+const videoBox = document.querySelector('.video-box');
+const videoPlayBtn = document.querySelector('.video-play-btn');
+const video = document.querySelector('.video-box video');
+
+if (videoPlayBtn && video) {
+  videoPlayBtn.addEventListener('click', function() {
+    video.play();
+    videoPlayBtn.classList.add('hidden');
+  });
+
+  video.addEventListener('play', function() {
+    videoPlayBtn.classList.add('hidden');
+  });
+
+  video.addEventListener('pause', function() {
+    videoPlayBtn.classList.remove('hidden');
+  });
+}
+
+</script>
+
+</body>
+</html>
